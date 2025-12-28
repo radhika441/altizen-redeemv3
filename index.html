@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKUNFFGRATIS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif;}
+body{
+  min-height:100vh;
+  background:radial-gradient(circle at top,#1a1a1a,#000);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:white;
+  flex-direction:column;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeScale{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.6)}70%{box-shadow:0 0 0 12px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+@keyframes load{from{width:0}to{width:100%}}
+
+.wrapper,.verify-wrapper{width:90%;max-width:360px;}
+.wrapper{display:none;animation:fadeScale .4s ease;flex-direction:column;align-items:center;}
+
+.verify-btn{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:14px;
+  background:#16a34a;
+  color:white;
+  font-weight:bold;
+  font-size:16px;
+  cursor:pointer;
+  animation:pulse 2s infinite;
+}
+
+.step-box{
+  background:rgba(0,0,0,.85);
+  border:2px solid #16a34a;
+  border-radius:16px;
+  padding:20px;
+  text-align:center;
+  animation:fadeScale .35s ease;
+}
+.step-title{color:#16a34a;margin-bottom:10px}
+.step-timer{color:#ffdd55;margin:10px 0;font-weight:bold}
+
+.progress{
+  width:100%;
+  height:6px;
+  background:#333;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:12px;
+}
+.progress span{
+  display:block;
+  height:100%;
+  background:#16a34a;
+  animation:load 7s linear forwards;
+}
+
+.step-btn{
+  width:100%;
+  padding:12px;
+  border:none;
+  border-radius:10px;
+  background:#555;
+  color:#ccc;
+}
+.step-btn.active{
+  background:#16a34a;
+  color:white;
+  cursor:pointer;
+  animation:pulse 1.6s infinite;
+}
+
+/* REDEEM */
+.top-info{
+  background:rgba(0,0,0,.85);
+  border:2px dashed #00ff99;
+  border-radius:14px;
+  padding:12px;
+  text-align:center;
+  margin-bottom:15px;
+  animation:fadeScale .35s ease;
+}
+.code-item{margin:8px 0}
+.code-item span{color:#00ff99;font-weight:bold}
+.copy-btn{
+  margin-top:4px;
+  padding:5px 10px;
+  border:none;
+  border-radius:6px;
+  background:#00ff99;
+  font-weight:bold;
+}
+
+.card{
+  background:rgba(0,0,0,.8);
+  border:2px solid #f5c400;
+  border-radius:18px;
+  padding:25px 20px;
+  text-align:center;
+  animation:fadeScale .4s ease;
+}
+.card h1{color:#f5c400}
+.card p{color:#ccc;font-size:13px;margin-bottom:20px}
+.card input{
+  width:100%;
+  padding:14px;
+  text-align:center;
+  border-radius:12px;
+  border:1px solid #f5c400;
+  background:#000;
+  color:#f5c400;
+  margin-bottom:15px;
+}
+.card button{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:12px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#f5c400,#ffdd55);
+}
+.card button:disabled{background:#555;color:#ccc}
+
+/* POPUP */
+.popup{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.85);
+  justify-content:center;
+  align-items:center;
+}
+.popup-box{
+  background:linear-gradient(180deg,#14532d,#0f3d22);
+  padding:25px;
+  border-radius:18px;
+  width:90%;
+  max-width:340px;
+  text-align:center;
+  animation:fadeScale .35s ease;
+}
+#timer{color:#ffdd55;font-weight:bold;margin-bottom:10px}
+.data{
+  background:rgba(0,0,0,.4);
+  padding:10px;
+  border-radius:10px;
+  margin-bottom:10px;
+  color:#00ff99;
+}
+</style>
+</head>
+
+<body>
+
+<!-- VERIFICATION -->
+<div class="verify-wrapper" id="verifyHome">
+  <div style="color:#ffdd55;font-weight:bold;font-size:18px;text-align:center;margin-bottom:12px;">1-3</div>
+  <button class="verify-btn" onclick="startStep()">START VERIFICATION</button>
+</div>
+
+<div class="verify-wrapper" id="stepBox" style="display:none">
+  <div class="step-box">
+    <div class="step-title" id="stepTitle">STEP 1</div>
+    <div class="progress"><span id="bar"></span></div>
+    <div class="step-timer" id="stepTimer"></div>
+    <button class="step-btn" id="stepBtn">GO</button>
+  </div>
+</div>
+
+<!-- REDEEM -->
+<div class="wrapper" id="redeemPage">
+  <div class="top-info">
+    <b>REDEEM CODE TERSEDIA</b>
+
+    <div class="code-item">
+      <span>AKunffgrts1sli!</span><br>
+      <button class="copy-btn" onclick="copyText('AKunffgrts1sli!')">SALIN</button>
+    </div>
+
+    <div class="code-item">
+      <span>Akun27sla7gx</span><br>
+      <button class="copy-btn" onclick="copyText('Akun27sla7gx')">SALIN</button>
+    </div>
+
+    <div class="code-item">
+      <span>aKUN3Gv92zm</span><br>
+      <button class="copy-btn" onclick="copyText('aKUN3Gv92zm')">SALIN</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h1>AKUNFFGRATIS</h1>
+    <p>FREE FIRE REDEEM CODE</p>
+    <input id="code" placeholder="MASUKKAN REDEEM CODE">
+    <button id="redeemBtn" onclick="redeem()">REDEEM</button>
+  </div>
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-box">
+    <h2 style="color:#00ff99">SUCCESS REDEEM</h2>
+    <div id="timer"></div>
+    <div class="data"><b>GMAIL</b><br><span id="gmail"></span></div>
+    <div class="data"><b>PASSWORD</b><br><span id="password"></span></div>
+    <button class="copy-btn" onclick="closePopup()">OK</button>
+  </div>
+</div>
+
+<script>
+const DATA={
+ "AKunffgrts1sli!":{gmail:"alizxc849@gmail.com",password:"aa12345aa"},
+ "Akun27sla7gx":{gmail:"rajabarbar667@gmail.com",password:"barbar123"},
+ "aKUN3Gv92zm":{gmail:"Lucianosegundo@gmail.com",password:"lucianuriel"}
+};
+
+let step=1,stepInt,countInt;
+
+function startStep(){
+ document.getElementById("verifyHome").style.display="none";
+ document.getElementById("stepBox").style.display="block";
+ runStep();
+}
+
+function runStep(){
+ let t=7; 
+ document.getElementById("stepTitle").innerText="STEP "+step;
+ const timer=document.getElementById("stepTimer");
+ const btn=document.getElementById("stepBtn");
+ const bar=document.getElementById("bar");
+ bar.style.animation="none";
+ bar.offsetHeight;
+ bar.style.animation=`load ${t}s linear forwards`;
+
+ btn.classList.remove("active");
+ btn.onclick=null;
+
+ stepInt=setInterval(()=>{
+  timer.innerText="Verifying... "+t+"s";
+  t--;
+  if(t<0){
+    clearInterval(stepInt);
+    timer.innerText="Verified";
+    btn.classList.add("active");
+    btn.onclick=()=>{
+      if(step<3){step++;runStep();}
+      else{
+        document.getElementById("stepBox").style.display="none";
+        document.getElementById("redeemPage").style.display="flex";
+      }
+    }
+  }
+ },1000);
+}
+
+function redeem(){
+ const code=document.getElementById("code").value.trim();
+ if(!DATA[code]) return alert("REDEEM CODE TIDAK VALID");
+
+ document.getElementById("gmail").innerText=DATA[code].gmail;
+ document.getElementById("password").innerText=DATA[code].password;
+ document.getElementById("popup").style.display="flex";
+ startCooldown(300);
+}
+
+function startCooldown(s){
+ let r=s;
+ const btn=document.getElementById("redeemBtn");
+ btn.disabled=true;
+ clearInterval(countInt);
+ countInt=setInterval(()=>{
+  const m=String(Math.floor(r/60)).padStart(2,"0");
+  const sc=String(r%60).padStart(2,"0");
+  btn.innerText=`Tunggu ${m}:${sc}`;
+  document.getElementById("timer").innerText=`NEXT REDEEM IN ${m}:${sc}`;
+  r--;
+  if(r<0){
+    clearInterval(countInt);
+    btn.disabled=false;
+    btn.innerText="REDEEM";
+    document.getElementById("timer").innerText="";
+  }
+ },1000);
+}
+
+function closePopup(){document.getElementById("popup").style.display="none"}
+function copyText(t){navigator.clipboard.writeText(t);alert("KODE DISALIN")}
+</script>
+
+</body>
+  </html>
